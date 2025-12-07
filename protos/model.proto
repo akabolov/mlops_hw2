@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package mlservice.v1;
+
+// Сервис предсказаний ML-модели
+service PredictionService {
+    // Проверка состояния сервиса
+    rpc Health(HealthRequest) returns (HealthResponse);
+    
+    // Получение предсказания от модели
+    rpc Predict(PredictRequest) returns (PredictResponse);
+}
+
+// Запрос проверки здоровья (пустой)
+message HealthRequest {}
+
+// Ответ о состоянии сервиса
+message HealthResponse {
+    string status = 1;
+    string model_version = 2;
+}
+
+// Запрос предсказания
+message PredictRequest {
+    // Входные признаки для модели
+    repeated float features = 1;
+}
+
+// Ответ с предсказанием
+message PredictResponse {
+    string prediction = 1;
+    float confidence = 2;
+    string model_version = 3;
+}
